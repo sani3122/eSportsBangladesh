@@ -24,8 +24,17 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run YouTube Live Scraper
-        run: python scraper.py
-
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          YOUTUBE_COOKIES_FILE: cookies.txt
+          ENRICH_VIDEO_METADATA: "true"
+        run: |
+          if [ -n "$YOUTUBE_COOKIES" ]; then
+            printf '%s\n' "$YOUTUBE_COOKIES" > cookies.txt
+          fi
+          python scraper.py
+          rm -f cookies.txt
+      
       - name: Commit updated playlist if changed
         run: |
           git config user.name "github-actions[bot]"
