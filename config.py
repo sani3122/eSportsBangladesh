@@ -34,9 +34,11 @@ MAX_PLAYLIST_PAGES = 3
 # When False, the playlist is rebuilt solely from the latest scrape results.
 PRESERVE_EXISTING_ENTRIES = True
 
-# Enrich ambiguous items with single-video metadata to confirm livestream status
-# and extract exact stream start timestamps.
-ENRICH_VIDEO_METADATA = True
+# Optional Netscape-format cookies file for yt-dlp (used when running on CI/datacenter IPs)
+COOKIES_FILE = os.getenv("YOUTUBE_COOKIES_FILE", "").strip()
+
+# Enrich ambiguous items with single-video metadata (set True when using cookies or running locally).
+ENRICH_VIDEO_METADATA = os.getenv("ENRICH_VIDEO_METADATA", "false").lower() == "true"
 
 # Network, retry, and rate-limiting settings
 REQUEST_TIMEOUT = 20
