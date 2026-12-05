@@ -6,6 +6,7 @@ import os
 # You can add as many channels as needed without modifying scraper.py.
 CHANNELS = [
     "https://www.youtube.com/@ffesportsbdofficial/streams",
+    "https://www.youtube.com/@NTVDigitalLive/streams"
 ]
 
 # Output M3U playlist file path
@@ -26,7 +27,7 @@ INCLUDE_UPCOMING = False
 OUTPUT_FORMAT = "watch"
 
 # Pagination & scraping limits
-MAX_STREAMS_PER_CHANNEL = 50
+MAX_STREAMS_PER_CHANNEL = 5
 MAX_PLAYLIST_PAGES = 3
 
 # Duplicate & playlist update behavior
