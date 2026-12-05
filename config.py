@@ -6,18 +6,27 @@ import os
 # You can add as many channels as needed without modifying scraper.py.
 CHANNELS = [
     "https://www.youtube.com/@ffesportsbdofficial/streams",
-    "https://www.youtube.com/@NTVDigitalLive/streams"
+    "https://www.youtube.com/@PUBGMBangladesh/streams",
+    "https://www.youtube.com/@ffesportsbr/streams",
+    "https://www.youtube.com/@FFEsportsIDOfficial/streams",
+    "https://www.youtube.com/@FreeFireIndiaOfficial/streams",
+    "https://www.youtube.com/@kraftonindiaesports/streams",
+    "https://www.youtube.com/@PUBGMOBILEEsports/streams",
+    "https://www.youtube.com/@PUBGMOBILEEsportsPakistan/streams",
+    "https://www.youtube.com/@TripleREsports/streams",
+    "https://www.youtube.com/@JB.FREAK22/streams",
+    "https://www.youtube.com/@PUBGMOBILEGirlsEsports/streams"
 ]
 
 # Output M3U playlist file path
 OUTPUT_M3U_FILE = "youtube_live_playlist.m3u"
 
 # Consistent group-title used in the M3U playlist
-GROUP_TITLE = "YouTube Live"
+GROUP_TITLE = "Sanify X eSports X Cloudstream"
 
 # Stream status filters
 INCLUDE_LIVE = True
-INCLUDE_COMPLETED = True
+INCLUDE_COMPLETED = False
 INCLUDE_UPCOMING = False
 
 # Output URL format:
