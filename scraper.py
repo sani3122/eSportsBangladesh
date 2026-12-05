@@ -231,13 +231,15 @@ def _enrich_video_with_ytdlp(video_id: str) -> Optional[dict[str, Any]]:
     """Fetch single-video metadata via yt-dlp without downloading media."""
     if yt_dlp is None:
         return None
-    ydl_opts = {
+    ydl_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
         "socket_timeout": config.REQUEST_TIMEOUT,
         "retries": config.MAX_RETRIES,
     }
+    if config.COOKIES_FILE and Path(config.COOKIES_FILE).is_file():
+        ydl_opts["cookiefile"] = config.COOKIES_FILE
     url = f"https://www.youtube.com/watch?v={video_id}"
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         return ydl.extract_info(url, download=False)
@@ -248,7 +250,7 @@ def extract_with_ytdlp(streams_url: str) -> list[StreamEntry]:
     if yt_dlp is None:
         raise RuntimeError("yt-dlp is not installed.")
 
-    ydl_opts = {
+    ydl_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
         "extract_flat": "in_playlist",
@@ -257,6 +259,8 @@ def extract_with_ytdlp(streams_url: str) -> list[StreamEntry]:
         "retries": config.MAX_RETRIES,
         "ignoreerrors": True,
     }
+    if config.COOKIES_FILE and Path(config.COOKIES_FILE).is_file():
+        ydl_opts["cookiefile"] = config.COOKIES_FILE
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         playlist_info = ydl.extract_info(streams_url, download=False)
@@ -596,8 +600,13 @@ def scrape_channel(channel_url: str) -> list[StreamEntry]:
                 streams_url,
                 description=f"yt-dlp scrape for {streams_url}",
             )
-            LOGGER.info("yt-dlp found %d livestream(s) from %s", len(entries), streams_url)
-            return entries
+            if entries:
+                LOGGER.info("yt-dlp found %d livestream(s) from %s", len(entries), streams_url)
+                return entries
+            LOGGER.info(
+                "yt-dlp flat extraction returned 0 verified streams for %s; trying Innertube /streams parser.",
+                streams_url,
+            )
         except Exception as exc:  # noqa: BLE001
             LOGGER.warning(
                 "yt-dlp failed for %s (%s). Falling back to Innertube parser.",
