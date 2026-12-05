@@ -1,0 +1,40 @@
+name: Update YouTube Live M3U Playlist
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # Every 30 minutes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-playlist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run YouTube Live Scraper
+        run: python scraper.py
+
+      - name: Commit updated playlist if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube_live_playlist.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update youtube_live_playlist.m3u"
+            git push
+          else
+            echo "No playlist changes detected."
+          fi
+          
