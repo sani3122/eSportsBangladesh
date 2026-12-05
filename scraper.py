@@ -292,6 +292,10 @@ def extract_with_ytdlp(streams_url: str) -> list[StreamEntry]:
             continue
 
         live_status = _map_ytdlp_live_status(item)
+        if live_status is not None and not status_allowed(live_status):
+            LOGGER.debug("Skipping disallowed video %s (status=%s)", video_id, live_status)
+            continue
+
         enriched: Optional[dict[str, Any]] = None
 
         needs_enrichment = (
