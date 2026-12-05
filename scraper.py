@@ -235,6 +235,8 @@ def _enrich_video_with_ytdlp(video_id: str) -> Optional[dict[str, Any]]:
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
+        "ignore_no_formats_error": True,
+        "check_formats": False,
         "socket_timeout": config.REQUEST_TIMEOUT,
         "retries": config.MAX_RETRIES,
     }
