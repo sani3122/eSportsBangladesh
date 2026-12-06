@@ -42,7 +42,7 @@ MAX_PLAYLIST_PAGES = 3
 # Duplicate & playlist update behavior
 # When True, existing entries in OUTPUT_M3U_FILE are preserved and updated in place.
 # When False, the playlist is rebuilt solely from the latest scrape results.
-PRESERVE_EXISTING_ENTRIES = True
+PRESERVE_EXISTING_ENTRIES = False
 
 # Optional Netscape-format cookies file for yt-dlp (used when running on CI/datacenter IPs)
 COOKIES_FILE = os.getenv("YOUTUBE_COOKIES_FILE", "").strip()
